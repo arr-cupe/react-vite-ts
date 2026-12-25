@@ -3,7 +3,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import eslintReact from '@eslint-react/eslint-plugin';
 import { defineConfig } from 'eslint/config';
-import prettierRecommended from 'eslint-plugin-prettier/recommended';
+import prettierFlat from 'eslint-config-prettier/flat';
 
 export default defineConfig([
   {
@@ -11,20 +11,20 @@ export default defineConfig([
   },
   {
     files: ['**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
-    plugins: { js },
-    extends: [js.configs.recommended],
     languageOptions: {
       globals: { ...globals.browser },
       ecmaVersion: 'latest',
       sourceType: 'module',
     },
+    extends: [
+      js.configs.recommended,
+      ...tseslint.configs.recommended,
+      eslintReact.configs['recommended-typescript'],
+    ],
     rules: {
       'no-console': 'warn',
       'no-debugger': 'warn',
     },
   },
-  ...tseslint.configs.recommended,
-  ...eslintReact.configs['recommended-typescript'],
-  // 放在最后！
-  prettierRecommended,
+  prettierFlat,
 ]);
